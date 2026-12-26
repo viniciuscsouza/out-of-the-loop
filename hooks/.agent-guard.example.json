@@ -1,0 +1,23 @@
+{
+  "rules": [
+    {
+      "id": "use-effect",
+      "pattern": "\\buseEffect\\b",
+      "include": ["*.tsx", "*.ts"],
+      "message": "useEffect e banido neste projeto. Derive o estado ou coloque o efeito no lugar certo."
+    },
+    {
+      "id": "no-comment",
+      "pattern": "^\\s*(//|/\\*|\\*)",
+      "include": ["*.tsx", "*.ts", "*.js"],
+      "unless": "https?://",
+      "message": "Sem comentario narrativo em codigo novo. O por que vive na mensagem de commit e no relatorio."
+    },
+    {
+      "id": "no-console",
+      "pattern": "console\\.log\\(",
+      "include": ["*.tsx", "*.ts", "*.js"],
+      "message": "console.log em codigo commitado."
+    }
+  ]
+}

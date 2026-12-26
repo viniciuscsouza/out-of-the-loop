@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Hook de git.
+# Instale de um dos dois jeitos:
+#   git config core.hooksPath /caminho/para/out-of-the-loop/hooks
+#   ou copie este arquivo para .git/hooks/pre-commit
+# Le .agent-guard.json na raiz do repositorio e roda guard.py --staged.
+set -eu
+dir=$(cd "$(dirname "$0")" && pwd)
+if [ -f "$dir/guard.py" ]; then
+  guard="$dir/guard.py"
+else
+  guard="$(git rev-parse --show-toplevel)/hooks/guard.py"
+fi
+exec python3 "$guard" --staged

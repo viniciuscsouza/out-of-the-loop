@@ -1,0 +1,17 @@
+{
+  "task": "corrigir parser de linha vazia",
+  "base": "9a1c2b3d4e5f60718293a4b5c6d7e8f901234567",
+  "branch": "agent/parser-linha-vazia",
+  "status": "done",
+  "checks": [
+    {"cmd": "pytest -q tests/test_parser.py", "exit": 0}
+  ],
+  "changed_files": ["src/parser.py", "tests/test_parser.py"],
+  "budget": {"minutes": 120, "tokens_used": 180000, "cost_usd": 0.34},
+  "artifacts": {
+    "changes.bundle": "sha256:...",
+    "report.md": "sha256:...",
+    "audit.tsv": "sha256:..."
+  },
+  "questions": []
+}
