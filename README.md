@@ -66,4 +66,4 @@ Ver [CREDITS.md](CREDITS.md). MIT.
 
 ## Estado
 
-v0.1, 26/12/2026. A tabela de prioridades é uma proposta; a ordem pode mudar quando você rodar `bottleneck-audit` no seu próprio histórico.
+v0.1, 26/12/2026. A tabela de prioridades é uma proposta; a ordem pode mudar quando você rodar `bottleneck-audit` no seu próprio histórico. O teste que decidiu manter o vstack como base (e não publicar estas skills no catálogo dele) está em [docs/teste-vstack.md](docs/teste-vstack.md).
