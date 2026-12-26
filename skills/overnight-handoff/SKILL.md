@@ -1,6 +1,6 @@
 ---
 name: overnight-handoff
-description: Contrato para uma tarefa que roda sem você: o que entra (tarefa, base, critérios, orçamento), o que sai (manifesto, bundle, relatório, auditoria) e como o seu agente local aplica o resultado sem improvisar.
+description: "Contrato para uma tarefa que roda sem você: o que entra (tarefa, base, critérios, orçamento), o que sai (manifesto, bundle, relatório, auditoria) e como o seu agente local aplica o resultado sem improvisar."
 ---
 
 # Overnight handoff

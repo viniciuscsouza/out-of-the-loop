@@ -1,6 +1,6 @@
 ---
 name: bottleneck-audit
-description: Acha onde o humano ainda é chamado no fluxo de um agente, mede pelo histórico e ranqueia o que automatizar primeiro. Use quando você quer parar de ser o gargalo.
+description: "Acha onde o humano ainda é chamado no fluxo de um agente, mede pelo histórico e ranqueia o que automatizar primeiro. Use quando você quer parar de ser o gargalo."
 ---
 
 # Bottleneck audit

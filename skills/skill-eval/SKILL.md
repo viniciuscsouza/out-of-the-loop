@@ -1,6 +1,6 @@
 ---
 name: skill-eval
-description: Prova que uma skill funciona antes de confiar nela: rubrica, tarefas realistas, diretórios cegos, juiz de outro modelo e hill climb. Use ao criar ou mudar uma skill.
+description: "Prova que uma skill funciona antes de confiar nela: rubrica, tarefas realistas, diretórios cegos, juiz de outro modelo e hill climb. Use ao criar ou mudar uma skill."
 ---
 
 # Skill eval

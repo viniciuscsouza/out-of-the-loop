@@ -1,6 +1,6 @@
 ---
 name: human-gates
-description: Diz o que não se delega e como o agente deve agir quando a decisão é humana: agir no reversível, parar no irreversível com pergunta escrita, respeitar orçamento.
+description: "Diz o que não se delega e como o agente deve agir quando a decisão é humana: agir no reversível, parar no irreversível com pergunta escrita, respeitar orçamento."
 ---
 
 # Human gates

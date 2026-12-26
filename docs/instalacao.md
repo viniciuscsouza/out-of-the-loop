@@ -6,7 +6,7 @@ Criar e manter a skill de verificação do app mora no `hardmode`, do [vstack](h
 
 ```bash
 # A) usar o vstack como MCP (stdio)
-uv tool install "git+https://github.com/viniciuscsouza/vstack@v0.3.0"
+uv tool install "git+https://github.com/viniciuscsouza/vstack@8b6a2ddf559fa7284447181259883179b786b749"  # ancora em SHA: ainda nao ha tag
 hermes -p dev mcp add vstack --command v-mcp
 hermes -p dev mcp test vstack
 

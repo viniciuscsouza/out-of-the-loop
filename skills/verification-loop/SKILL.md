@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: Fecha o loop de verificação de uma mudança: critério de pronto executável, evidência no app real, correção e re-verificação. Use quando o agente termina uma mudança e alguém precisa provar que ela funciona.
+description: "Fecha o loop de verificação de uma mudança: critério de pronto executável, evidência no app real, correção e re-verificação. Use quando o agente termina uma mudança e alguém precisa provar que ela funciona."
 ---
 
 # Verification loop

@@ -1,6 +1,6 @@
 ---
 name: constraint-compiler
-description: Transforma um comentário de revisão repetido em um check automático (compilador, lint, CI, teste de arquitetura ou hook) que falha sozinho. Use quando você comenta a mesma coisa em mais de um PR.
+description: "Transforma um comentário de revisão repetido em um check automático (compilador, lint, CI, teste de arquitetura ou hook) que falha sozinho. Use quando você comenta a mesma coisa em mais de um PR."
 ---
 
 # Constraint compiler
