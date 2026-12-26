@@ -3,9 +3,9 @@
 ## cursor/plugins, pacote pstack
 
 - Origem: https://github.com/cursor/plugins, diretório `pstack/`
-- Commit: `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` (2026-12-24)
-- Licença: MIT, © 2026 Lauren Tan (`LICENSES/MIT-pstack.txt`)
-- Copiadas sem modificação: `create-verification-skill`, `maintain-verification-skill`, `no-comments`
+- Commit de referência: `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` (2026-12-24)
+- Licença: MIT, © 2026 Lauren Tan
+- Referência conceitual. Nenhum arquivo copiado: as três skills que estavam aqui foram removidas em 26/12/2026; criar e manter a skill de verificação passou a ser papel do `hardmode`, do vstack.
 
 ## poteto
 
@@ -16,7 +16,8 @@
 ## viniciuscsouza/vstack
 
 - https://github.com/viniciuscsouza/vstack, skill `hardmode`
-- Licença MIT, © Vinicius Costa. Referência para "prove na superfície real" e para o registro de decisões.
+- Licença MIT, © Vinicius Costa
+- Pré-requisito do kit: é dele o `create-verification-skill`, o `maintain-verification-skill`, o princípio "prove na superfície real" e o registro de decisões.
 
 ## Fonte primária
 

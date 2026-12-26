@@ -58,7 +58,7 @@ Ganho esperado = frequência x custo x automatizável / (1 + risco).
 | "Eu comento a mesma coisa" | check automático | `constraint-compiler` |
 | "A skill talvez não funcione" | eval | `skill-eval` |
 | "O agente para a cada decisão" | política de reversível x irreversível | `human-gates` |
-| "Ninguém verifica o mapa" | manutenção no mesmo PR | `maintain-verification-skill` |
+| "Ninguém verifica o mapa" | manutenção no mesmo PR | `maintain-verification-skill` (hardmode) |
 
 ## 5. Entregar
 

@@ -1,5 +1,21 @@
 # Instalação
 
+## Pré-requisito: hardmode
+
+Criar e manter a skill de verificação do app mora no `hardmode`, do [vstack](https://github.com/viniciuscsouza/vstack). Escolha um dos dois:
+
+```bash
+# A) usar o vstack como MCP (stdio)
+uv tool install "git+https://github.com/viniciuscsouza/vstack@v0.3.0"
+hermes -p dev mcp add vstack --command v-mcp
+hermes -p dev mcp test vstack
+
+# B) já ter o hardmode entre as skills do perfil
+hermes -p dev skills list | grep hardmode
+```
+
+No perfil `dev` desta máquina o hardmode já está instalado (veio do `dev-byom`). O vstack como MCP serve as 10 skills dele por `list_skills`/`read_skill`; o host precisa de ferramentas MCP para usar.
+
 ## Skills
 
 **Projeto (qualquer agente que leia skills de diretório):**

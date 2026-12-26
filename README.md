@@ -7,8 +7,8 @@ A tese vem de uma palestra de Lauren Tan ([@poteto](https://github.com/poteto)):
 Este repositório é o kit que eu uso para mudar isso. Ele tem:
 
 - a **análise** de todas as etapas que hoje dependem de supervisão humana, ordenadas pelo ganho esperado de automação ([docs/gargalos-humanos.md](docs/gargalos-humanos.md));
-- **cinco skills novas**: auditar o gargalo, fechar o loop de verificação, transformar comentário de revisão em check automático, avaliar skill com eval e entregar trabalho noturno com contrato;
-- **skills emprestadas** do pstack (MIT, Lauren Tan): `create-verification-skill`, `maintain-verification-skill`, `no-comments`;
+- **seis skills novas**: auditar o gargalo, fechar o loop de verificação, transformar comentário de revisão em check automático, avaliar skill com eval, entregar trabalho noturno com contrato e marcar o que não se delega;
+- como **pré-requisito**, o `hardmode` do [vstack](https://github.com/viniciuscsouza/vstack), dono do `create-verification-skill` e do `maintain-verification-skill`;
 - **prompts** prontos para delegar sem pedir permissão a cada passo;
 - **um hook de guarda** que bloqueia padrões banidos no momento da escrita e no pre-commit;
 - **um script de auditoria** que mina o histórico do Hermes e mede onde o humano ainda é chamado.
@@ -27,7 +27,7 @@ Este repositório é o kit que eu uso para mudar isso. Ele tem:
 | 2 | Triar e reproduzir relato de bug | alto | agente reproduz sozinho antes de abrir PR | prioridade do bug |
 | 3 | Revisar PR antes do merge | alto | gate duro + evidência + auto-merge de baixo risco | arquitetura e risco |
 | 4 | Cobrar a mesma convenção N vezes | alto | compilador, lint, CI, teste de arquitetura, hook | decidir a regra |
-| 5 | Manter o mapa de features | médio | `maintain-verification-skill` no mesmo PR | nada |
+| 5 | Manter o mapa de features | médio | `maintain-verification-skill` (hardmode) no mesmo PR | nada |
 | 6 | Avaliar se a skill funciona | médio | eval com juiz cego e hill climb | escrever a rubrica |
 | 7 | Transformar falha do agente em skill | médio | mina traces e propõe o rascunho | curadoria |
 | 8 | Decidir o que fazer e escrever a spec | manter | assinatura de contrato e critério de pronto | sempre humano |
@@ -45,9 +45,11 @@ Detalhe de cada linha, com marcação de tempo do vídeo, em [docs/gargalos-huma
 | [`skill-eval`](skills/skill-eval/SKILL.md) | provar que a skill funciona antes de confiar nela |
 | [`overnight-handoff`](skills/overnight-handoff/SKILL.md) | o contrato de uma tarefa que roda sem você |
 | [`human-gates`](skills/human-gates/SKILL.md) | o que não se delega e como dizer "não" em vez de perguntar |
-| `create-verification-skill` (pstack) | construir a skill de verificação do seu app, com mapa de features |
-| `maintain-verification-skill` (pstack) | manter essa skill viva quando o app muda |
-| `no-comments` (pstack) | a regra do código sem comentário narrativo |
+| `hardmode` (vstack) | `workflows/create-verification-skill` e `maintain-verification-skill`: construir e manter a skill de verificação do seu app |
+
+## Pré-requisito
+
+Criar e manter a skill de verificação do app mora no `hardmode`, do [vstack](https://github.com/viniciuscsouza/vstack). Ele é base, não cópia. Instale o vstack (`docs/instalacao.md`) ou use o perfil `dev`, que já o tem.
 
 ## Estrutura
 

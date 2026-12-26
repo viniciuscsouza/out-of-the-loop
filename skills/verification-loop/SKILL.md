@@ -55,7 +55,7 @@ O mapa é atualizado no mesmo PR que muda a interface. Skill que não é mantida
 
 ## Construir a skill de verificação do seu app
 
-Use `create-verification-skill` (pstack, neste repo): ela explora o código e monta o mapa inicial. Para manter, `maintain-verification-skill`.
+Use o workflow `create-verification-skill` do `hardmode` (vstack): ele explora o código e monta o mapa inicial. Para manter, `maintain-verification-skill`, do mesmo `hardmode`. Se o hardmode não estiver carregado, carregue antes.
 
 ## Armadilhas
 

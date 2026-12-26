@@ -18,7 +18,7 @@ O alvo declarado da autora: acordar com cerca de 20 PRs já mergeados por agente
 
 ## 2. O mecanismo, em cinco peças
 
-1. **Skill de verificação com mapa de features.** O agente ganha um CLI para subir o app, dirigir a interface e coletar evidência. O mapa de features diz o que existe, como o usuário chega, como dirigir e o que costuma mentir ([11:38](https://x.com/JJBondBuilds/status/2136688463634137198)). É um arquivo por área, não uma wiki. O pstack traz `create-verification-skill` e `maintain-verification-skill` ([13:37](https://x.com/JJBondBuilds/status/2136688463634137198)).
+1. **Skill de verificação com mapa de features.** O agente ganha um CLI para subir o app, dirigir a interface e coletar evidência. O mapa de features diz o que existe, como o usuário chega, como dirigir e o que costuma mentir ([11:38](https://x.com/JJBondBuilds/status/2136688463634137198)). É um arquivo por área, não uma wiki. O hardmode, do vstack, traz `create-verification-skill` e `maintain-verification-skill` ([13:37](https://x.com/JJBondBuilds/status/2136688463634137198)).
 2. **Eval de skill.** Um teste unitário para a skill: você dá uma rubrica, roda N tarefas em diretórios isolados com nomes que não revelam que é uma avaliação, e um modelo juiz diferente do avaliado dá a nota ([18:07](https://x.com/JJBondBuilds/status/2136688463634137198)). Dá para "subir a colina" rodando em loop até a nota chegar ao teto ([21:51](https://x.com/JJBondBuilds/status/2136688463634137198)).
 3. **Restrição dura como cultura.** Três camadas, da mais forte para a mais fraca ([45:08](https://x.com/JJBondBuilds/status/2136688463634137198)): arquitetura (o jeito convencional de fazer é o caminho mais curto), CI e análise estática (deixam o build vermelho), e regras, skills e review automático (são suaves e o agente esquece).
 4. **Automação de entrada.** Um agente pega relatos de bug saídos de um canal, sobe um desktop na nuvem, usa a mesma skill de verificação para reproduzir e diz se ainda existe. O caso da palestra se chama Benny ([25:44](https://x.com/JJBondBuilds/status/2136688463634137198)).
@@ -36,7 +36,7 @@ Critério: ganho = quanto tempo e atenção a automação devolve por semana, co
 | 2 | Triar e reproduzir relato de bug | [25:44](https://x.com/JJBondBuilds/status/2136688463634137198) | alto | médio | agente reproduz e classifica sozinho | prioridade do bug |
 | 3 | Revisar PR antes do merge | [04:14](https://x.com/JJBondBuilds/status/2136688463634137198), [35:03](https://x.com/JJBondBuilds/status/2136688463634137198) | alto | alto | gate duro, evidência, auto-merge de baixo risco | risco e arquitetura |
 | 4 | Cobrar a mesma convenção N vezes | [39:01](https://x.com/JJBondBuilds/status/2136688463634137198), [47:17](https://x.com/JJBondBuilds/status/2136688463634137198) | alto | baixo | compilador, lint, CI, teste de arquitetura, hook | decidir a regra uma vez |
-| 5 | Manter o mapa de features vivo | [13:37](https://x.com/JJBondBuilds/status/2136688463634137198) | médio | baixo | `maintain-verification-skill` no mesmo PR | nada |
+| 5 | Manter o mapa de features vivo | [13:37](https://x.com/JJBondBuilds/status/2136688463634137198) | médio | baixo | `maintain-verification-skill` (hardmode) no mesmo PR | nada |
 | 6 | Avaliar se a skill funciona | [18:07](https://x.com/JJBondBuilds/status/2136688463634137198), [21:51](https://x.com/JJBondBuilds/status/2136688463634137198) | médio | médio | runner, juiz cego, hill climb | escrever a rubrica |
 | 7 | Transformar falha do agente em skill | [20:33](https://x.com/JJBondBuilds/status/2136688463634137198) | médio | médio | mina trace e rascunha a skill | curadoria |
 | 8 | Decidir o que fazer e escrever a spec | [00:49](https://x.com/JJBondBuilds/status/2136688463634137198) | manter | baixo | spec-first assistida | sempre humano |
@@ -61,7 +61,7 @@ Cada fluxo tem o mesmo desenho: executar, verificar, corrigir, re-verificar. O q
 3. Corrigir: com a evidência em mãos, o agente corrige sem adivinhar. Sem evidência, ele não tem permissão de dizer "está funcionando".
 4. Re-verificar: roda o mesmo roteiro. O ciclo só fecha com a evidência anexada ao PR.
 
-**Vira skill.** `verification-loop` (novo) mais as duas do pstack.
+**Vira skill.** `verification-loop` (novo) mais os dois workflows do `hardmode`.
 
 **Vira check automático.** `pre_verify` e o critério de pronto do PR; o merge só passa com a evidência.
 
@@ -129,7 +129,7 @@ Cada fluxo tem o mesmo desenho: executar, verificar, corrigir, re-verificar. O q
 3. Corrigir: o passe devolve `clean`, `drift` ou `gap`, e o ajuste sai no mesmo PR.
 4. Re-verificar: o passe roda de novo depois do ajuste.
 
-**Vira skill.** `maintain-verification-skill` (pstack).
+**Vira skill.** `maintain-verification-skill` (do `hardmode`).
 
 **Vira check automático.** `doctor` no CI, checagem de que a área alterada no diff tem arquivo de feature.
 
@@ -209,9 +209,7 @@ Cada fluxo tem o mesmo desenho: executar, verificar, corrigir, re-verificar. O q
 | --- | --- | --- |
 | `skills/bottleneck-audit` + `scripts/audit_sessions.py` | descobre a sua ordem | skill + script |
 | `skills/verification-loop` | 4.1 | skill |
-| `skills/create-verification-skill` (pstack) | 4.1 | skill emprestada |
-| `skills/maintain-verification-skill` (pstack) | 4.5 | skill emprestada |
-| `skills/no-comments` (pstack) | 4.4 | skill emprestada |
+| `hardmode` (vstack): `create-verification-skill` e `maintain-verification-skill` | 4.1 e 4.5 | workflow pré-requisito |
 | `skills/constraint-compiler` | 4.4 | skill |
 | `skills/skill-eval` | 4.6 | skill |
 | `skills/overnight-handoff` | 4.1 a 4.4 rodando sem você | skill + scripts |
@@ -233,9 +231,9 @@ Isso não é um veredito sobre o seu uso. É o insumo que o script entrega para 
 
 Semana 1: rode `bottleneck-audit` no seu histórico e instale o `hooks/guard.py` com uma regra só (aquele comentário que você mais repete).
 
-Semana 2: construa o `create-verification-skill` do seu projeto principal. É o item 1 do ranking.
+Semana 2: rode o `create-verification-skill` do hardmode no seu projeto principal. É o item 1 do ranking.
 
-Semana 3: transforme em check duro os três comentários de revisão mais repetidos e ligue o `maintain-verification-skill` no PR.
+Semana 3: transforme em check duro os três comentários de revisão mais repetidos e ligue o `maintain-verification-skill` (hardmode) no PR.
 
 Semana 4: com a verificação confiável, comece a soltar tarefas no `overnight-handoff`.
 
